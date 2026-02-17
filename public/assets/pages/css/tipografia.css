@@ -1,0 +1,207 @@
+/* tipografia.css - Style Guide Tipografia (página dentro do iframe) */
+
+:root {
+    --bg-body: transparent;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.08);
+    --border-highlight: 1px solid rgba(255, 255, 255, 0.15);
+    --text-main: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --text-dark: rgba(255, 255, 255, 0.2);
+    --w-light: 300;
+    --w-regular: 400;
+    --w-medium: 500;
+    --w-semibold: 600;
+    --w-bold: 700;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    padding: 40px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Camada leve sobre os orbs para igualar intensidade à página de forms (main-container com blur) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.25);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Orbs: padrão em global.css (.page-ambient-light = .ambient-light) */
+
+.guide-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 50px;
+    border-bottom: var(--border-glass);
+    padding-bottom: 30px;
+}
+
+.guide-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(var(--theme-rgb), 0.4);
+    transition: color 0.4s ease;
+}
+
+.code-snippet {
+    background: rgba(0, 0, 0, 0.3);
+    border: var(--border-glass);
+    padding: 4px 8px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--primary-color);
+    border-radius: 4px;
+    margin-left: 10px;
+    opacity: 0.9;
+}
+
+.sys-h1 {
+    font-size: 28px;
+    font-weight: var(--w-semibold);
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.sys-h2 {
+    font-size: 22px;
+    font-weight: var(--w-semibold);
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+}
+
+.sys-h3 {
+    font-size: 18px;
+    font-weight: var(--w-medium);
+    color: var(--text-secondary);
+}
+
+.sys-display {
+    font-size: 42px;
+    font-weight: var(--w-bold);
+    color: var(--text-main);
+    letter-spacing: -1px;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(var(--theme-rgb), 0.2);
+}
+
+.sys-body {
+    font-size: 15px;
+    font-weight: var(--w-regular);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.sys-desc {
+    font-size: 14px;
+    font-weight: var(--w-regular);
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.sys-caption {
+    font-size: 12px;
+    font-weight: var(--w-medium);
+    color: var(--text-dark);
+    text-transform: uppercase;
+}
+
+.sys-label {
+    font-size: 11px;
+    font-weight: var(--w-bold);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.sys-value {
+    font-size: 20px;
+    font-weight: var(--w-bold);
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.sys-italic {
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.sys-bold {
+    font-weight: var(--w-bold);
+    color: var(--text-main);
+}
+
+.sys-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: var(--w-medium);
+    transition: opacity 0.2s;
+    cursor: pointer;
+}
+
+.sys-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+    text-shadow: 0 0 10px rgba(var(--theme-rgb), 0.4);
+}
+
+.sys-highlight {
+    color: var(--primary-color);
+    font-weight: var(--w-bold);
+    text-shadow: 0 0 15px rgba(var(--theme-rgb), 0.3);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.card-example {
+    background-color: var(--bg-card);
+    border: var(--border-glass);
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.card-example:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.fake-input-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px;
+    border-radius: 8px;
+    border: var(--border-glass);
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}

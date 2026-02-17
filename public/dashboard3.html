@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Ghost UI - Análise Gerencial Consolidada</title>
+    <link rel="stylesheet" href="/libs/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/pages/css/global.css">
+    <link rel="stylesheet" href="assets/pages/css/dashboard3.css">
+    <script src="/libs/chart.js/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="header">
+            <div class="brand">
+                <h1>Análise <span class="theme-accent glow">Gerencial</span> Consolidada</h1>
+                <div class="brand-subtitle">Visão executiva do sistema</div>
+            </div>
+            <div class="actions">
+                <div class="btn-icon"><i class="fa-solid fa-filter"></i></div>
+                <div class="btn-icon"><i class="fa-regular fa-bell"></i></div>
+                <button class="btn-ghost" id="exportBtn">Exportar</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-item active">Hoje</div>
+            <div class="filter-item">Semana</div>
+            <div class="filter-item">Mês</div>
+            <div class="filter-item">Trimestre</div>
+        </div>
+
+        <div class="content-area">
+            
+            <div class="kpi-grid">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat theme-accent">Eficiência</div>
+                            <h3 class="card-title">Operacional</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">87.3%</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>+2.1% vs período anterior</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat theme-accent">SLA</div>
+                            <h3 class="card-title">Cumprido</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">94.8%</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>+1.5% vs período anterior</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat">Tempo Médio</div>
+                            <h3 class="card-title">Atendimento</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">4.2 min</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>-0.8 min vs período anterior</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat theme-accent">Volume Total</div>
+                            <h3 class="card-title">Atendimentos</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">12,847</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>+18.3% vs período anterior</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat">Gargalos</div>
+                            <h3 class="card-title">Identificados</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">3</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>-2 vs período anterior</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="charts-grid">
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-subtitle">Distribuição</div>
+                            <h3 class="chart-title">Atendimentos por <span class="theme-accent">Setor</span></h3>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sectorChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-subtitle">Evolução</div>
+                            <h3 class="chart-title">Performance <span class="theme-accent">Semanal</span></h3>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <div>
+                        <div class="table-subtitle">Relatório Consolidado</div>
+                        <h3 class="table-title">Análise por <span class="theme-accent">Setor</span></h3>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Setor</th>
+                                <th>Atendimentos</th>
+                                <th>SLA %</th>
+                                <th>Tempo Médio</th>
+                                <th>Pendências</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Suporte Técnico</td>
+                                <td>3,245</td>
+                                <td>96.2%</td>
+                                <td>3.8 min</td>
+                                <td>12</td>
+                                <td><span class="status-badge ok">OK</span></td>
+                            </tr>
+                            <tr>
+                                <td>Vendas</td>
+                                <td>2,891</td>
+                                <td>94.5%</td>
+                                <td>5.2 min</td>
+                                <td>8</td>
+                                <td><span class="status-badge ok">OK</span></td>
+                            </tr>
+                            <tr>
+                                <td>Financeiro</td>
+                                <td>1,847</td>
+                                <td>89.3%</td>
+                                <td>6.1 min</td>
+                                <td>24</td>
+                                <td><span class="status-badge warning">ATENÇÃO</span></td>
+                            </tr>
+                            <tr>
+                                <td>RH</td>
+                                <td>892</td>
+                                <td>92.1%</td>
+                                <td>4.5 min</td>
+                                <td>5</td>
+                                <td><span class="status-badge ok">OK</span></td>
+                            </tr>
+                            <tr>
+                                <td>Operações</td>
+                                <td>2,156</td>
+                                <td>87.8%</td>
+                                <td>7.3 min</td>
+                                <td>45</td>
+                                <td><span class="status-badge warning">ATENÇÃO</span></td>
+                            </tr>
+                            <tr>
+                                <td>TI</td>
+                                <td>1,816</td>
+                                <td>98.5%</td>
+                                <td>2.9 min</td>
+                                <td>3</td>
+                                <td><span class="status-badge ok">OK</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="insights-card">
+                <div class="insights-header">
+                    <div class="insights-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="insights-title"><span class="theme-accent">Insights</span> Automáticos</h3>
+                </div>
+                <div class="insights-content">
+                    <div class="insights-item">
+                        <strong>Setor Financeiro:</strong> Tempo médio de atendimento acima da meta (6.1 min vs 5.0 min). Recomenda-se revisão de processos ou aumento de equipe.
+                    </div>
+                    <div class="insights-item">
+                        <strong>Setor Operações:</strong> SLA abaixo do esperado (87.8%). Identificados 45 pendências que requerem ação imediata.
+                    </div>
+                    <div class="insights-item">
+                        <strong>Setor TI:</strong> Performance excepcional com 98.5% de SLA cumprido. Modelo de operação pode ser replicado para outros setores.
+                    </div>
+                    <div class="insights-item">
+                        <strong>Tendência Geral:</strong> Volume de atendimentos cresceu 18.3%, mantendo qualidade operacional estável. Sistema suporta crescimento atual.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="assets/pages/js/global.js"></script>
+    <script src="assets/pages/js/dashboard3.js"></script>
+
+</body>
+</html>

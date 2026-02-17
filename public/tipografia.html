@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Guide - Tipografia</title>
+    <link rel="stylesheet" href="/libs/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/pages/css/global.css">
+    <link rel="stylesheet" href="assets/pages/css/tipografia.css">
+</head>
+<body>
+
+    <div class="page-ambient-light">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="guide-section">
+        <div class="guide-label">01. Títulos e Hierarquia</div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+                <h1 class="sys-display">US$ 12.450,00 <span class="code-snippet">.sys-display</span></h1>
+                <p class="sys-desc">Utilizado para grandes números em dashboards e KPIs.</p>
+            </div>
+
+            <div style="border-top: var(--border-glass); padding-top: 20px;"></div>
+
+            <div>
+                <h1 class="sys-h1">Painel Geral <span class="code-snippet">.sys-h1</span></h1>
+                <p class="sys-desc">Título principal da página.</p>
+            </div>
+
+            <div>
+                <h2 class="sys-h2">Configurações de Conta <span class="code-snippet">.sys-h2</span></h2>
+                <p class="sys-desc">Subdivisões ou títulos de modais.</p>
+            </div>
+
+            <div>
+                <h3 class="sys-h3">Informações Pessoais <span class="code-snippet">.sys-h3</span></h3>
+                <p class="sys-desc">Títulos de cards ou agrupamentos menores.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="guide-section">
+        <div class="guide-label">02. Corpo e Leitura</div>
+
+        <div style="max-width: 600px;">
+            <p class="sys-body" style="margin-bottom: 15px;">
+                <span class="code-snippet" style="margin-left:0; margin-bottom:5px; display:inline-block">.sys-body</span><br>
+                Este é o estilo de parágrafo padrão. O sistema deve utilizar uma cor levemente "off-white" para não cansar a vista em fundos pretos.
+            </p>
+
+            <p class="sys-desc" style="margin-bottom: 15px;">
+                <span class="code-snippet" style="margin-left:0; margin-bottom:5px; display:inline-block">.sys-desc</span><br>
+                Utilizado para descrições de apoio, subtítulos de inputs ou explicações que exigem menos destaque visual.
+            </p>
+
+            <p class="sys-caption">
+                <span class="code-snippet" style="margin-left:0;">.sys-caption</span> — Dados atualizados em 13/02/2026
+            </p>
+        </div>
+    </div>
+
+    <div class="guide-section" style="border: none;">
+        <div class="guide-label">03. Estrutura de Dados (Data Design)</div>
+        <p class="sys-desc" style="margin-bottom: 20px;">Padrão utilizado para exibir informações técnicas, preços e métricas.</p>
+
+        <div class="grid-2">
+            <div class="card-example">
+                <div style="display: flex; justify-content: space-between;">
+                    <div>
+                        <span class="sys-label">Preço Base <span class="code-snippet">.sys-label</span></span>
+                        <div class="sys-value">US$ 732,00 <span class="code-snippet">.sys-value</span></div>
+                    </div>
+                    <div>
+                        <span class="sys-label">Comissão</span>
+                        <div class="sys-value sys-highlight">45% <span class="code-snippet">.sys-highlight</span></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="sys-label">Sua Fatia</span>
+                        <div class="sys-value">US$ 329,40</div>
+                    </div>
+                </div>
+
+                <div style="border-top: var(--border-glass); margin: 10px 0;"></div>
+
+                <div>
+                    <span class="sys-label">Link de Acesso</span>
+                    <div class="fake-input-box">
+                        hotm.art/afiliado-premium
+                        <i class="fa-regular fa-copy" style="cursor: pointer; color: var(--text-muted)"></i>
+                    </div>
+                    <p class="sys-italic" style="font-size: 12px; margin-top: 8px;">
+                        * Link rastreável para campanhas. <span class="code-snippet">.sys-italic</span>
+                    </p>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; justify-content: center; gap: 15px;">
+                <div>
+                    <span class="sys-label">Plataforma</span>
+                    <span class="sys-h3" style="color: #fff; font-size: 16px;">Sistema Premium v2.0</span>
+                </div>
+                <div>
+                    <span class="sys-label">Status do Usuário</span>
+                    <span class="sys-h3 sys-highlight">Ativo / Verificado</span>
+                </div>
+                <div>
+                    <span class="sys-label">Ação</span>
+                    <a href="#" class="sys-link">Redefinir Senha <span class="code-snippet">.sys-link</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/pages/js/global.js"></script>
+    <script src="assets/pages/js/tipografia.js"></script>
+
+</body>
+</html>

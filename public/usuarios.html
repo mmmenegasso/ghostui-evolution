@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost UI - Usuários</title>
+    <link rel="stylesheet" href="/libs/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/pages/css/global.css">
+    <link rel="stylesheet" href="assets/pages/css/usuarios.css">
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="main-container">
+        <div class="header">
+            <div class="brand">
+                <h1>Gestão de <span class="theme-accent glow">Usuários</span></h1>
+                <div class="brand-subtitle">Listagem e ações</div>
+            </div>
+            <div class="actions">
+                <div class="btn-icon" title="Filtros"><i class="fa-solid fa-filter"></i></div>
+                <button class="btn-ghost" id="novoUsuarioBtn">Novo usuário</button>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="table-section">
+                <div class="table-header">
+                    <div>
+                        <div class="table-subtitle">Cadastro</div>
+                        <h3 class="table-title">Relação de <span class="theme-accent">Usuários</span></h3>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Perfil</th>
+                                <th>Status</th>
+                                <th class="th-actions">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuariosTableBody">
+                            <tr data-id="1">
+                                <td>1</td>
+                                <td>Ana Silva</td>
+                                <td>ana.silva@empresa.com</td>
+                                <td>Administrador</td>
+                                <td><span class="status-badge ok">Ativo</span></td>
+                                <td class="td-actions">
+                                    <button type="button" class="btn-action" onclick="visualizarUsuario(1)" title="Visualizar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="button" class="btn-action" onclick="editarUsuario(1)" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action btn-action-danger" onclick="excluirUsuario(this)" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-id="2">
+                                <td>2</td>
+                                <td>Bruno Costa</td>
+                                <td>bruno.costa@empresa.com</td>
+                                <td>Gerente</td>
+                                <td><span class="status-badge ok">Ativo</span></td>
+                                <td class="td-actions">
+                                    <button type="button" class="btn-action" onclick="visualizarUsuario(2)" title="Visualizar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="button" class="btn-action" onclick="editarUsuario(2)" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action btn-action-danger" onclick="excluirUsuario(this)" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-id="3">
+                                <td>3</td>
+                                <td>Carla Mendes</td>
+                                <td>carla.mendes@empresa.com</td>
+                                <td>Operador</td>
+                                <td><span class="status-badge ok">Ativo</span></td>
+                                <td class="td-actions">
+                                    <button type="button" class="btn-action" onclick="visualizarUsuario(3)" title="Visualizar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="button" class="btn-action" onclick="editarUsuario(3)" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action btn-action-danger" onclick="excluirUsuario(this)" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-id="4">
+                                <td>4</td>
+                                <td>Daniel Oliveira</td>
+                                <td>daniel.oliveira@empresa.com</td>
+                                <td>Suporte</td>
+                                <td><span class="status-badge warning">Inativo</span></td>
+                                <td class="td-actions">
+                                    <button type="button" class="btn-action" onclick="visualizarUsuario(4)" title="Visualizar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="button" class="btn-action" onclick="editarUsuario(4)" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action btn-action-danger" onclick="excluirUsuario(this)" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-id="5">
+                                <td>5</td>
+                                <td>Elena Santos</td>
+                                <td>elena.santos@empresa.com</td>
+                                <td>Administrador</td>
+                                <td><span class="status-badge ok">Ativo</span></td>
+                                <td class="td-actions">
+                                    <button type="button" class="btn-action" onclick="visualizarUsuario(5)" title="Visualizar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="button" class="btn-action" onclick="editarUsuario(5)" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action btn-action-danger" onclick="excluirUsuario(this)" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-id="6">
+                                <td>6</td>
+                                <td>Felipe Rocha</td>
+                                <td>felipe.rocha@empresa.com</td>
+                                <td>Gerente</td>
+                                <td><span class="status-badge ok">Ativo</span></td>
+                                <td class="td-actions">
+                                    <button type="button" class="btn-action" onclick="visualizarUsuario(6)" title="Visualizar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="button" class="btn-action" onclick="editarUsuario(6)" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" class="btn-action btn-action-danger" onclick="excluirUsuario(this)" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/pages/js/global.js"></script>
+    <script src="assets/pages/js/usuarios.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Ghost UI - Dashboard Analytics</title>
+    <link rel="stylesheet" href="/libs/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/pages/css/global.css">
+    <link rel="stylesheet" href="assets/pages/css/dashboard2.css">
+    <script src="/libs/chart.js/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="main-container">
+
+        <div class="header">
+            <div class="brand">
+                <h1>Analytics <span class="theme-accent glow">Dashboard</span></h1>
+            </div>
+            <div class="actions">
+                <div class="btn-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <div class="btn-icon"><i class="fa-regular fa-bell"></i></div>
+                <button class="btn-ghost" id="exportBtn">Export Data</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-item active">Overview</div>
+            <div class="filter-item">Sales</div>
+            <div class="filter-item">Users</div>
+            <div class="filter-item">Revenue</div>
+        </div>
+
+        <div class="content-area">
+
+            <div class="kpi-grid">
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat theme-accent">Total Revenue</div>
+                            <h3 class="card-title">Revenue</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">$ 124,580</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>+12.5% vs last month</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat theme-accent">Active Users</div>
+                            <h3 class="card-title">Users</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">8,432</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>+8.2% vs last month</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat">Orders</div>
+                            <h3 class="card-title">Orders</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">1,247</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>+15.3% vs last month</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-cat theme-accent">Conversion Rate</div>
+                            <h3 class="card-title">Conversion</h3>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">3.24%</div>
+                    <div class="card-change">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>-0.8% vs last month</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-subtitle">Sales Performance</div>
+                            <h3 class="chart-title">Monthly <span class="theme-accent">Sales</span></h3>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-subtitle">Revenue by Category</div>
+                            <h3 class="chart-title">Category <span class="theme-accent">Breakdown</span></h3>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="assets/pages/js/global.js"></script>
+    <script src="assets/pages/js/dashboard2.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost UI - Painel</title>
+    <link rel="stylesheet" href="/libs/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/pages/css/global.css">
+    <link rel="stylesheet" href="assets/pages/css/index.css">
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="orb orb-primary" id="orbPrimary"></div>
+        <div class="orb orb-secondary"></div>
+    </div>
+
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <i class="fa-solid fa-cube login-logo"></i>
+            <h1 class="login-title">Sistema <span>Premium</span></h1>
+            <p class="login-subtitle">Acesso Seguro</p>
+            <form id="loginForm" onsubmit="performLogin(event)">
+                <div class="input-wrapper"><i class="fa-regular fa-envelope"></i><input type="email" id="loginEmail" placeholder="E-mail" required></div>
+                <div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="password" id="loginPass" placeholder="Senha" required></div>
+                <button type="submit" class="btn-login" style="margin-top:15px">ENTRAR</button>
+                <div class="recover-link" onclick="toggleRecover()">Esqueci minha senha</div>
+            </form>
+            <form id="recoverForm" class="hidden" onsubmit="performRecovery(event)">
+                <div class="input-wrapper"><i class="fa-regular fa-envelope"></i><input type="email" id="recoverEmail" placeholder="E-mail cadastrado" required></div>
+                <button type="submit" class="btn-login" style="margin-top:15px">RECUPERAR</button>
+                <div class="recover-link" onclick="toggleRecover()">Voltar</div>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-window">
+        <nav class="sidebar">
+            <div class="sidebar-ambient">
+                <div class="orb-sidebar" id="orbSidebar"></div>
+            </div>
+            <div class="brand-icon" style="position: relative; z-index: 1;"><i class="fa-solid fa-cube"></i></div>
+            <a href="#" class="sidebar-item" onclick="selectItem(this, 'dashboard2.html')" style="position: relative; z-index: 1;"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-tooltip">Dashboard</span></a>
+            <a href="#" class="sidebar-item active" onclick="selectItem(this, 'dashboard3.html')" style="position: relative; z-index: 1;"><i class="fa-solid fa-box-open"></i><span class="sidebar-tooltip">Análise Gerencial</span></a>
+            <a href="#" class="sidebar-item" onclick="selectItem(this, 'tipografia.html')" style="position: relative; z-index: 1;"><i class="fa-solid fa-font"></i><span class="sidebar-tooltip">Tipografia</span></a>
+            <a href="#" class="sidebar-item" onclick="selectItem(this, 'forms.html')" style="position: relative; z-index: 1;"><i class="fa-solid fa-rectangle-list"></i><span class="sidebar-tooltip">Formulários</span></a>
+            <a href="#" class="sidebar-item" onclick="selectItem(this, 'usuarios.html')" style="position: relative; z-index: 1;"><i class="fa-solid fa-users"></i><span class="sidebar-tooltip">Usuários</span></a>
+            <div class="sidebar-spacer" style="position: relative; z-index: 1;"></div>
+            <a href="#" class="sidebar-item" onclick="selectItem(this, 'dashboard3.html')" style="position: relative; z-index: 1;"><i class="fa-solid fa-gear"></i><span class="sidebar-tooltip">Configurações</span></a>
+        </nav>
+        <div class="main-wrapper">
+            <header class="top-bar">
+                <div class="top-left-area"><div class="page-title">PAINEL DE <strong>CONTROLE</strong></div></div>
+                <div class="top-right-area">
+                    <div class="theme-container">
+                        <button class="icon-btn" id="themeBtn"><i class="fa-solid fa-palette"></i></button>
+                        <div class="theme-drawer-discreet" id="themeDrawer" style="max-width: 45px !important;">
+                            <div class="theme-column">
+                                <div class="color-wrapper"><span class="color-tooltip">Verde</span><div class="color-dot" style="background-color: #76b900;" onclick="setTheme('#76b900', this)"></div></div>
+                                <div class="color-wrapper"><span class="color-tooltip">Azul</span><div class="color-dot" style="background-color: #1a75f5;" onclick="setTheme('#1a75f5', this)"></div></div>
+                                <div class="color-wrapper"><span class="color-tooltip">Roxo</span><div class="color-dot active" style="background-color: #8b5cf6;" onclick="setTheme('#8b5cf6', this)"></div></div>
+                                <div class="color-wrapper"><span class="color-tooltip">Laranja</span><div class="color-dot" style="background-color: #f97316;" onclick="setTheme('#f97316', this)"></div></div>
+                                <div class="color-wrapper"><span class="color-tooltip">Rosa</span><div class="color-dot" style="background-color: #ec4899;" onclick="setTheme('#ec4899', this)"></div></div>
+                                <div class="color-wrapper"><span class="color-tooltip">Ciano</span><div class="color-dot" style="background-color: #06b6d4;" onclick="setTheme('#06b6d4', this)"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <div class="user-container">
+                        <div class="user-pill" id="userBtn">
+                            <img src="https://ui-avatars.com/api/?name=User&background=1a1a1a&color=fff" class="user-avatar" id="topBarAvatar">
+                            <span class="user-name" id="userName">Usuário</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 10px; opacity: 0.5;"></i>
+                        </div>
+                        <div class="floating-menu" id="userDropdown">
+                            <div class="menu-list">
+                                <div class="menu-item" onclick="openModal()"><i class="fa-solid fa-user"></i> Perfil</div>
+                                <div class="menu-item" onclick="openPhotoModal()"><i class="fa-solid fa-camera"></i> Foto</div>
+                                <div style="height:1px; background:rgba(255,255,255,0.1);"></div>
+                                <div class="menu-item" onclick="doLogout()" style="color:#f43f5e"><i class="fa-solid fa-power-off"></i> Sair</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="iframe-container"><iframe id="mainIframe" title="Conteúdo" src="about:blank"></iframe></div>
+        </div>
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Meus Dados</h2><button class="btn-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-profile-header">
+                <img src="https://ui-avatars.com/api/?name=User&background=1a1a1a&color=fff&size=128" class="modal-avatar-large" id="modalDataAvatar">
+                <div class="modal-profile-info"><h3 id="modalUserName">Usuário</h3><p>Perfil do sistema</p></div>
+            </div>
+            <div class="stats-box"><div class="stat-item"><h4>Nível</h4><span>Usuário</span></div></div>
+            <div class="modal-footer"><button class="btn-ghost-modal" onclick="closeModal()">FECHAR</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="photoModal">
+        <div class="modal-content" style="width:450px">
+            <div class="modal-header"><h2>Editar Foto</h2><button class="btn-close" onclick="closePhotoModal()"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="crop-container" id="cropContainer"><img src="" id="cropImage" class="crop-image" draggable="false"></div>
+            <button class="btn-upload-trigger" onclick="document.getElementById('fileInput').click()"><i class="fa-solid fa-upload"></i> Carregar nova imagem</button>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            <div class="modal-footer"><button class="btn-ghost-modal" onclick="closePhotoModal()">CANCELAR</button><button class="btn-primary-modal" onclick="savePhoto()">SALVAR FOTO</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal-content" style="width:500px">
+            <div class="modal-header"><h2>Exportar Dados</h2><button class="btn-close" onclick="closeExportModal()"><i class="fa-solid fa-xmark"></i></button></div>
+            <div style="margin-bottom: 30px;">
+                <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 20px;">Selecione o formato de exportação:</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="input-wrapper" style="cursor: pointer; margin-bottom: 0;" onclick="exportData('pdf')">
+                        <i class="fa-solid fa-file-pdf" style="color: #ef4444;"></i>
+                        <div style="flex: 1; margin-left: 10px;"><div style="font-weight: 500;">PDF</div><div style="font-size: 11px; color: rgba(255,255,255,0.5);">Documento PDF</div></div>
+                        <i class="fa-solid fa-chevron-right" style="color: rgba(255,255,255,0.3);"></i>
+                    </div>
+                    <div class="input-wrapper" style="cursor: pointer; margin-bottom: 0;" onclick="exportData('excel')">
+                        <i class="fa-solid fa-file-excel" style="color: #22c55e;"></i>
+                        <div style="flex: 1; margin-left: 10px;"><div style="font-weight: 500;">Excel</div><div style="font-size: 11px; color: rgba(255,255,255,0.5);">Planilha Excel</div></div>
+                        <i class="fa-solid fa-chevron-right" style="color: rgba(255,255,255,0.3);"></i>
+                    </div>
+                    <div class="input-wrapper" style="cursor: pointer; margin-bottom: 0;" onclick="exportData('csv')">
+                        <i class="fa-solid fa-file-csv" style="color: #3b82f6;"></i>
+                        <div style="flex: 1; margin-left: 10px;"><div style="font-weight: 500;">CSV</div><div style="font-size: 11px; color: rgba(255,255,255,0.5);">Arquivo CSV</div></div>
+                        <i class="fa-solid fa-chevron-right" style="color: rgba(255,255,255,0.3);"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer"><button class="btn-ghost-modal" onclick="closeExportModal()">CANCELAR</button></div>
+        </div>
+    </div>
+
+    <script src="assets/pages/js/global.js"></script>
+    <script src="assets/pages/js/index.js"></script>
+</body>
+</html>
